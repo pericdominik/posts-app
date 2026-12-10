@@ -6,16 +6,19 @@ const Posts = (props) => {
         console.log(`${props.message} Posts`);
     }, []);
 
+    const getUserName = (userId) => props.users.find((u) => u.id == userId)?.name;
+
     return (
         <div>
             <h1>Posts App</h1>
             <List   
                 dataSource= {props.posts}
                 renderItem= {(post) => (
-                    <List.Item key={post.id}>
-                        <List.Item.Meta title={post.title} description={post.body} />
-                    </List.Item>
-                )}
+                        <List.Item key={post.id}>
+                            <List.Item.Meta title={post.title} description={getUserName(post.userId)} />
+                        </List.Item>
+                    )
+                }
             />
         </div>        
     )
