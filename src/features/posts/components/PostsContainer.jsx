@@ -1,41 +1,32 @@
 import { useState, useEffect } from "react"
 import { getPosts } from "../api/getPosts";
-import { getUsers } from "../api/getUsers"
+import { getUsers } from "../api/getUsers";
+import { getComments } from "../api/getComments";
 import Posts from "./Posts";
 
 const PostsContainer = ( props ) => {
     const [posts, setPosts] = useState([]);
-    const [loadingPosts, setLoadingPosts] = useState(true);
     const [ users, setUsers ] = useState([])
-    const [loadingUsers, setLoadingUsers] = useState(true);
+    const [comments, setComments] = useState([])
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         console.log(`${props.message} PostsContainer`);
-        fetchPosts();
+        Promise.all([
+            getPosts(),
+            getUsers(),
+            getComments()
+        ]).then(([postsData, userData, commentsData]) => {
+            setPosts(postsData);
+            setUsers(userData);
+            setComments(commentsData);
+            setLoading(false);
+        })
     }, []);
-
-    async function fetchPosts(){
-        const data = await getPosts();
-        setPosts(data);
-        setLoadingPosts(false);
-    }
-
-    useEffect(() => {
-        console.log(`${props.message} PostsContainer`);
-        fetchUsers();
-    }, []);
-
-    async function fetchUsers(){
-        const data = await getUsers();
-        setUsers(data);
-        setLoadingUsers(false);
-    }
-
-    const loading= loadingPosts || loadingUsers;
-    
+ 
     return (
         <div>
-            <Posts message={props.message} posts={posts} users={users} loading={loading} />
+            <Posts message={props.message} posts={posts} users={users} comments={comments} loading={loading} />
         </div>
     )
 }
