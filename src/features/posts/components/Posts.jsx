@@ -1,5 +1,7 @@
 import { useEffect } from "react"
-import { List, Card } from 'antd';
+import { List, Card, Input } from 'antd';
+
+const { Search } = Input;
 
 const Posts = (props) => {
     useEffect(()=>{
@@ -12,6 +14,11 @@ const Posts = (props) => {
     return (
         <div>
             <h1>Posts App</h1>
+            <Search
+                placeholder="Search input"
+                value={props.search}
+                onChange={(e) => props.onSearchChange(e.target.value)}
+            />    
             <List
                 grid={{ gutter: 16, column: 4 }}   
                 dataSource= {props.posts}
