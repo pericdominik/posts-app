@@ -3,6 +3,7 @@ import { getPosts } from "../api/getPosts";
 import { getUsers } from "../api/getUsers";
 import { getComments } from "../api/getComments";
 import Posts from "./Posts";
+import { useNavigate } from "react-router"
 
 const PostsContainer = ( props ) => {
     const [posts, setPosts] = useState([]);
@@ -11,6 +12,7 @@ const PostsContainer = ( props ) => {
     const [loading, setLoading] = useState(true);
 
     const [search, setSearch]= useState("");
+    const navigate = useNavigate();
 
     const filteredPosts = posts.filter((post) => {
         const user=users.find((user)=> user.id === post.userId);
@@ -34,7 +36,7 @@ const PostsContainer = ( props ) => {
     return (
         <div>
             <Posts message={props.message} posts={filteredPosts} users={users} comments={comments} loading={loading}
-                    search={search} onSearchChange={setSearch} />
+                    search={search} onSearchChange={setSearch} onPostClick={(id) => navigate(`/post/${id}`)} />
         </div>
     )
 }

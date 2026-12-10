@@ -25,7 +25,11 @@ const Posts = (props) => {
                 renderItem= {(post) => (
                     <div>
                         <List.Item key={post.id}>
-                            <Card title={post.title}>
+                            <Card 
+                                title={post.title}
+                                hoverable
+                                onClick={() => props.onPostClick(post.id)}
+                            >
                             <p>{getUserName(post.userId)}</p> 
                                 {getPostComments(post.id).map((c)=> (
                                     <p key={c.id}>
