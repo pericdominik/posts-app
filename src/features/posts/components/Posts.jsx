@@ -1,5 +1,5 @@
 import { useEffect } from "react"
-import { List, Card, Input } from 'antd';
+import { List, Card, Input, Result } from 'antd';
 
 const { Search } = Input;
 
@@ -10,6 +10,16 @@ const Posts = (props) => {
 
     const getUserName = (userId) => props.users.find((u) => u.id == userId)?.name;
     const getPostComments = (postId) => props.comments.filter((c) => c.postId == postId);
+
+    if(props.error){
+        return (
+            <Result
+                status="404"
+                title= "404"
+                subTitle= {props.error}
+            />    
+        )
+    }
 
     return (
         <div>

@@ -7,9 +7,10 @@ import { useNavigate } from "react-router"
 
 const PostsContainer = ( props ) => {
     const [posts, setPosts] = useState([]);
-    const [ users, setUsers ] = useState([])
-    const [comments, setComments] = useState([])
+    const [users, setUsers ] = useState([]);
+    const [comments, setComments] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError]= useState(null);
 
     const [search, setSearch]= useState("");
     const navigate = useNavigate();
@@ -21,22 +22,31 @@ const PostsContainer = ( props ) => {
 
     useEffect(() => {
         console.log(`${props.message} PostsContainer`);
-        Promise.all([
-            getPosts(),
-            getUsers(),
-            getComments()
-        ]).then(([postsData, userData, commentsData]) => {
-            setPosts(postsData);
-            setUsers(userData);
-            setComments(commentsData);
-            setLoading(false);
-        })
+        async function fetchData(){
+            setLoading(true);
+            setError(null);
+            try{
+                const [postsData, userData, commentsData] = await Promise.all([
+                    getPosts(),
+                    getUsers(),
+                    getComments(),
+                ]);
+                setPosts(postsData);
+                setUsers(userData);
+                setComments(commentsData);
+            } catch(err){
+                setError(err.message);
+            } finally {
+                setLoading(false);
+            }
+        }
+        fetchData()
     }, []);
-
+    
     return (
         <div>
             <Posts message={props.message} posts={filteredPosts} users={users} comments={comments} loading={loading}
-                    search={search} onSearchChange={setSearch} onPostClick={(id) => navigate(`/post/${id}`)} />
+                    search={search} error={error} onSearchChange={setSearch} onPostClick={(id) => navigate(`/post/${id}`)} />
         </div>
     )
 }
