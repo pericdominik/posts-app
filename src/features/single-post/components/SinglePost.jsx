@@ -1,11 +1,11 @@
 import { useEffect } from "react"
-import { Card, Button, Spin, Result } from 'antd';
+import { Card, Button, Spin, Result, Col, Row } from 'antd';
 
 
 const SinglePost = (props) => {
     useEffect(()=>{
         console.log(`${props.message} SinglePost`);
-    }, []);
+    }, [props.message]);
 
     if(props.error){
         return (
@@ -13,7 +13,7 @@ const SinglePost = (props) => {
                 status="404"
                 title= "404"
                 subTitle= {props.error}
-                extra={<Button type="primary" onClick={props.onBack}>Back Home</Button>}
+                extra={<Button type="primary" onClick={props.onBack}>Back to posts</Button>}
             />    
         )
     }
@@ -22,16 +22,19 @@ const SinglePost = (props) => {
 
     return (
         <div>
-            <Button onClick={props.onBack}>Natrag</Button>
-            <Card title={props.post.title}>
-                <p><b>{props.user.name}</b></p>
-                <h3>Komentari</h3>
-                {props.comments.map((comment) => (
-                    <p key={comment.id}>
-                        <b>{comment.name}:</b>
-                    </p>                
-                ))}
+            <h1 style={{textAlign:"center"}}>Post details</h1>
+            <Card title={props.post.title} extra={<Button onClick={props.onBack}>Back to posts</Button>} >
+                <p>Author: {props.user?.name}</p>
+                <p>{props.post.body}</p>
             </Card>
+
+            <h3>Comments</h3>
+            {props.comments.map((comment) => (
+              <Card key={comment.id} size="small" style={{marginBottom: 8}}>
+              <p>{comment.name} {comment.email}</p>
+              <p>{comment.body}</p>
+              </Card>      
+            ))}        
         </div>    
     )
 }

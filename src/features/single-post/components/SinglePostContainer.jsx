@@ -15,6 +15,9 @@ const SinglePostContainer = ( props ) => {
 
     useEffect(() => {
         console.log(`${props.message} SinglePostContainer`);
+    }, [props.message])
+
+    useEffect(() => {
         async function fetchData(){
             setLoading(true);
             setError(null);

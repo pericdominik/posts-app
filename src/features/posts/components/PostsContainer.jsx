@@ -17,11 +17,14 @@ const PostsContainer = ( props ) => {
 
     const filteredPosts = posts.filter((post) => {
         const user=users.find((user)=> user.id === post.userId);
-        return user.name.toLowerCase().includes(search.toLowerCase());
+        return user?.name.toLowerCase().includes(search.toLowerCase());
     })
 
     useEffect(() => {
-        console.log(`${props.message} PostsContainer`);
+        console.log(`${props.message} PostContainer`);
+    }, [props.message]);
+
+    useEffect(() => {
         async function fetchData(){
             setLoading(true);
             setError(null);

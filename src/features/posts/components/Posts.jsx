@@ -6,7 +6,7 @@ const { Search } = Input;
 const Posts = (props) => {
     useEffect(()=>{
         console.log(`${props.message} Posts`);
-    }, []);
+    }, [props.message]);
 
     const getUserName = (userId) => props.users.find((u) => u.id == userId)?.name;
     const getPostComments = (postId) => props.comments.filter((c) => c.postId == postId);
