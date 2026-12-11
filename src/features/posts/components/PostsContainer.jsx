@@ -17,7 +17,12 @@ const PostsContainer = ( props ) => {
 
     const filteredPosts = posts.filter((post) => {
         const user=users.find((user)=> user.id === post.userId);
-        return user?.name.toLowerCase().includes(search.toLowerCase());
+        return(
+            user?.name.toLowerCase().includes(search.toLowerCase()) ||
+            user?.username.toLowerCase().includes(search.toLowerCase()) ||
+            user?.email.toLowerCase().includes(search.toLowerCase())
+
+        ) 
     })
 
     useEffect(() => {

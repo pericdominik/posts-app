@@ -21,7 +21,7 @@ const SinglePost = (props) => {
     if (props.loading || !props.post) return <Spin />
 
     return (
-        <div>
+        <div style={{maxWidth: "85%" , margin: "0 auto", padding:"24px 48px"}}>
             <h1 style={{textAlign:"center"}}>Post details</h1>
             <Card title={props.post.title} extra={<Button onClick={props.onBack}>Back to posts</Button>} >
                 <p>Author: {props.user?.name}</p>

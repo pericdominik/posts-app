@@ -8,8 +8,8 @@ const Posts = (props) => {
         console.log(`${props.message} Posts`);
     }, [props.message]);
 
-    const getUserName = (userId) => props.users.find((u) => u.id == userId)?.name;
-    const getPostComments = (postId) => props.comments.filter((c) => c.postId == postId);
+    const getUserName = (userId) => props.users.find((u) => u.id === userId)?.name;
+    const getPostComments = (postId) => props.comments.filter((c) => c.postId === postId);
 
     if(props.error){
         return (
@@ -22,19 +22,21 @@ const Posts = (props) => {
     }
 
     return (
-        <div>
-            <h1>Posts App</h1>
+        <div style={{maxWidth: "85%" , margin: "0 auto", padding:"24px 48px"}}>
+            <h1 style={{textAlign:"center"}}>Posts App</h1>
             <Search
-                placeholder="Search input"
+                placeholder="Search name, username and email"
                 value={props.search}
                 onChange={(e) => props.onSearchChange(e.target.value)}
+                style={{maxWidth:400, display:"block", margin: "0 auto 24px" }}
             />    
             <List
-                grid={{ gutter: 16, column: 4 }}   
+                grid={{ gutter: 16, column: 4 }}
+                loading={props.loading}
+                rowKey="id"   
                 dataSource= {props.posts}
                 renderItem= {(post) => (
-                    <div>
-                        <List.Item key={post.id}>
+                        <List.Item>
                             <Card 
                                 title={post.title}
                                 hoverable
@@ -49,7 +51,6 @@ const Posts = (props) => {
                                 }
                                 </Card>
                         </List.Item>
-                        </div>
                     )
                 }
             />
